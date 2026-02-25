@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StudentHub — Работа и сотрудники</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
+body { background: #ffffff; color: #333; }
+header { display: flex; justify-content: space-between; align-items: center; padding: 20px 10%; background: #c62828; color: white; }
+.logo { font-size: 22px; font-weight: bold; }
+.hero { height: 85vh; display: flex; justify-content: center; align-items: center; text-align: center; background: linear-gradient(to right, #ffffff, #ffe5e5); padding: 20px; }
+.hero-content h1 { font-size: 42px; margin-bottom: 15px; color: #c62828; }
+.hero-content p { font-size: 18px; margin-bottom: 30px; }
+.buttons { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; }
+.btn-red { background: #c62828; color: white; padding: 14px 30px; border: none; border-radius: 6px; font-size: 16px; cursor: pointer; }
+.btn-red:hover { background: #a61b1b; }
+.btn-white { background: white; color: #c62828; padding: 14px 30px; border: 2px solid #c62828; border-radius: 6px; font-size: 16px; cursor: pointer; }
+.btn-white:hover { background: #c62828; color: white; }
+section { display: none; padding: 50px 10%; }
+#jobs { background: #ffe5e5; }
+#employees { background: #fff0f0; }
+#gig-form-section { background:#fff5f5; }
+.job-cards { display:flex; flex-wrap:wrap; gap:20px; justify-content:center; }
+.job-card { border:1px solid #c62828; border-radius:8px; padding:20px; width:250px; }
+.job-card button { width:100%; margin-top:10px; }
+.back-btn { margin-top:20px; background:#333; color:white; padding:10px 20px; border:none; border-radius:6px; cursor:pointer; }
+.back-btn:hover { background:#555; }
+footer { background: #c62828; color: white; text-align: center; padding: 35px; font-size: 14px; margin-top: 30px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">SH</div>
+</header>
+
+<section class="hero" style="display:flex;">
+  <div class="hero-content">
+    <h1>Работа и сотрудники — быстро и удобно</h1>
+    <p>Помогаем людям найти работу, а компаниям — лучших сотрудников по всему Казахстану.</p>
+    <div class="buttons">
+      <button class="btn-red" id="job-btn">Ищу работу</button>
+      <button class="btn-white" id="employee-btn">Найти сотрудника</button>
+      <button class="btn-red" id="gig-btn">Опубликовать короткую вакансию</button>
+    </div>
+  </div>
+</section>
+
+<section id="jobs">
+  <h2 style="color:#c62828; margin-bottom:30px; text-align:center;">Вакансии</h2>
+  <div class="job-cards"></div>
+  <button class="back-btn">Назад</button>
+</section>
+
+<section id="employees">
+  <h2 style="color:#c62828; margin-bottom:30px; text-align:center;">Найти сотрудника</h2>
+  <form id="employee-form" style="max-width:600px; margin:0 auto; display:flex; flex-direction:column; gap:15px;">
+    <input type="text" id="company" placeholder="Название компании" required style="padding:10px; border:1px solid #c62828; border-radius:6px;">
+    <input type="text" id="position" placeholder="Должность" required style="padding:10px; border:1px solid #c62828; border-radius:6px;">
+    <input type="text" id="city" placeholder="Город" required style="padding:10px; border:1px solid #c62828; border-radius:6px;">
+    <input type="number" id="salary" placeholder="Зарплата (₸)" required style="padding:10px; border:1px solid #c62828; border-radius:6px;">
+    <input type="email" id="email" placeholder="Контактный e-mail" required style="padding:10px; border:1px solid #c62828; border-radius:6px;">
+    <button class="btn-red" type="submit">Найти</button>
+  </form>
+  <button class="back-btn">Назад</button>
+</section>
+
+<section id="gig-form-section">
+  <h2 style="color:#c62828; margin-bottom:30px; text-align:center;">Опубликовать короткую вакансию</h2>
+  <form id="gig-form" style="max-width:600px; margin:0 auto; display:flex; flex-direction:column; gap:15px;">
+    <input type="text" id="gig-company" placeholder="Компания" required style="padding:10px; border:1px solid #c62828; border-radius:6px;">
+    <input type="text" id="gig-position" placeholder="Задача / Должность" required style="padding:10px; border:1px solid #c62828; border-radius:6px;">
+    <input type="text" id="gig-city" placeholder="Город" required style="padding:10px; border:1px solid #c62828; border-radius:6px;">
+    
+    <!-- ДОБАВЛЕНА ЗАРПЛАТА -->
+    <input type="number" id="gig-salary" placeholder="Оплата (₸)" required style="padding:10px; border:1px solid #c62828; border-radius:6px;">
+
+    <select id="gig-duration" style="padding:10px; border:1px solid #c62828; border-radius:6px;">
+      <option value="1 день">1 день</option>
+      <option value="3 дня">3 дня</option>
+      <option value="1 неделя">1 неделя</option>
+    </select>
+
+    <input type="email" id="gig-email" placeholder="Контакт e-mail" required style="padding:10px; border:1px solid #c62828; border-radius:6px;">
+    <button class="btn-red" type="submit">Опубликовать</button>
+  </form>
+  <button class="back-btn">Назад</button>
+</section>
+
+<footer>© 2026 StudentHub. Все права защищены.</footer>
+
+<script>
+const hero = document.querySelector('.hero');
+const sectionJobs = document.getElementById('jobs');
+const sectionEmployees = document.getElementById('employees');
+const gigFormSection = document.getElementById('gig-form-section');
+
+document.getElementById('job-btn').onclick = () => {
+  hero.style.display='none';
+  sectionEmployees.style.display='none';
+  gigFormSection.style.display='none';
+  sectionJobs.style.display='block';
+};
+
+document.getElementById('employee-btn').onclick = () => {
+  hero.style.display='none';
+  sectionJobs.style.display='none';
+  gigFormSection.style.display='none';
+  sectionEmployees.style.display='block';
+};
+
+document.getElementById('gig-btn').onclick = () => {
+  hero.style.display='none';
+  sectionJobs.style.display='none';
+  sectionEmployees.style.display='none';
+  gigFormSection.style.display='block';
+};
+
+document.querySelectorAll('.back-btn').forEach(btn=>{
+  btn.onclick=()=>{
+    sectionJobs.style.display='none';
+    sectionEmployees.style.display='none';
+    gigFormSection.style.display='none';
+    hero.style.display='flex';
+  }
+});
+
+document.getElementById('gig-form').onsubmit=function(e){
+  e.preventDefault();
+
+  const company=document.getElementById('gig-company').value;
+  const position=document.getElementById('gig-position').value;
+  const city=document.getElementById('gig-city').value;
+  const salary=document.getElementById('gig-salary').value;
+  const duration=document.getElementById('gig-duration').value;
+  const email=document.getElementById('gig-email').value;
+
+  const card=document.createElement('div');
+  card.className='job-card';
+  card.innerHTML=`
+    <h3>${company}</h3>
+    <p>Задача: ${position}</p>
+    <p>Город: ${city}</p>
+    <p><b>Оплата:</b> ${salary} ₸</p>
+    <p><b>Срок:</b> ${duration}</p>
+    <p>Контакт: ${email}</p>
+    <button class="btn-red">Откликнуться</button>
+  `;
+
+  document.querySelector('.job-cards').appendChild(card);
+  this.reset();
+  gigFormSection.style.display='none';
+  sectionJobs.style.display='block';
+};
+</script>
+
+</body>
+</html>
